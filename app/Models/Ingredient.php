@@ -6,5 +6,20 @@ use Illuminate\Database\Eloquent\Model;
 
 class Ingredient extends Model
 {
-    //
+    protected $fillable = [
+        'name',
+        'unit',
+        'current_stock',
+        'minimum_stock',
+        'unit_cost',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'current_stock' => 'decimal:3',
+            'minimum_stock' => 'decimal:3',
+            'unit_cost' => 'decimal:4',
+        ];
+    }
 }

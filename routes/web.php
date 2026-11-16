@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\IngredientController;
 
 // Halaman utama
 Route::get('/', function () {
@@ -27,16 +28,23 @@ Route::middleware('auth')->group(function () {
 
     // Khusus Manajer
     Route::middleware('role:manajer')->group(function () {
+
         Route::get('/manajer/dashboard', function () {
             return 'Dashboard Manajer - Akses berhasil.';
         })->name('manajer.dashboard');
+
+        // CRUD Bahan Baku
+        Route::resource('ingredients', IngredientController::class);
+
     });
 
     // Khusus Kasir
     Route::middleware('role:kasir')->group(function () {
+
         Route::get('/kasir/dashboard', function () {
             return 'Dashboard Kasir - Akses berhasil.';
         })->name('kasir.dashboard');
+
     });
 
 });

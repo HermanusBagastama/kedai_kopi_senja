@@ -6,6 +6,8 @@
     <title>Login - Kedai Kopi Senja</title>
 </head>
 <body>
+    <h1>TES HALAMAN LOGIN</h1>
+    <h1>Kedai Kopi Senja</h1>
     <h1>Kedai Kopi Senja</h1>
     <h2>Login</h2>
 
