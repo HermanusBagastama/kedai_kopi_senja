@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\IngredientController;
+use App\Http\Controllers\MenuController;
 
 // Halaman utama
 Route::get('/', function () {
@@ -35,6 +36,9 @@ Route::middleware('auth')->group(function () {
 
         // CRUD Bahan Baku
         Route::resource('ingredients', IngredientController::class);
+
+        // CRUD Menu
+        Route::resource('menus', MenuController::class);
 
     });
 
