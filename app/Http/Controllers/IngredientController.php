@@ -73,12 +73,11 @@ class IngredientController extends Controller
         $ingredient = Ingredient::findOrFail($id);
 
         $validated = $request->validate([
-            // Rule unique di-ignore berdasarkan ID ingredient yang sedang diedit
             'name' => [
-                'required', 
-                'string', 
-                'max:255', 
-                Rule::unique('ingredients', 'name')->ignore($ingredient->id)
+                'required',
+                'string',
+                'max:255',
+                Rule::unique('ingredients', 'name')->ignore($ingredient->id),
             ],
             'unit' => 'required|in:g,ml,pcs',
             'current_stock' => 'required|numeric|min:0',
@@ -90,18 +89,5 @@ class IngredientController extends Controller
 
         return redirect()->route('ingredients.index')
             ->with('success', 'Bahan baku berhasil diperbarui.');
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        $ingredient = Ingredient::findOrFail($id);
-
-        $ingredient->delete();
-
-        return redirect()->route('ingredients.index')
-            ->with('success', 'Bahan baku berhasil dihapus.');
     }
 }
