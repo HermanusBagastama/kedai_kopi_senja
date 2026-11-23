@@ -295,6 +295,11 @@
                         Stok Masuk
                     </a>
 
+                    <a href="{{ route('stock-adjustments.index') }}"
+                       class="{{ request()->routeIs('stock-adjustments.*') ? 'active' : '' }}">
+                        Penyesuaian Stok
+                    </a>
+
                     <a href="{{ route('reports.index') }}"
                        class="{{ request()->routeIs('reports.*') ? 'active' : '' }}">
                         Laporan Penjualan

@@ -4,7 +4,6 @@
 
 Kedai Kopi Senja merupakan aplikasi manajemen kedai kopi berbasis web yang dikembangkan untuk membantu pemilik kedai dalam mengelola operasional sehari-hari. Sistem ini dibuat berdasarkan permasalahan pencatatan pesanan yang masih dilakukan secara manual, kesulitan memantau stok bahan baku ketika kedai ramai, serta kesulitan menghitung biaya dan keuntungan setiap menu akibat perubahan harga bahan. Aplikasi menyediakan pengelolaan bahan baku, menu, resep, stok, pesanan, perhitungan harga, dan laporan. Kasir dapat mengelola pesanan pelanggan, sedangkan Manajer dapat mengelola data operasional, stok bahan baku, resep, dan memantau laporan. Sistem juga dilengkapi fitur import data awal melalui CSV dan integrasi layanan Supplier untuk memperoleh informasi harga bahan baku.
 
-
 ## 2. Teknologi
 
 | Teknologi | Penggunaan |
@@ -229,6 +228,7 @@ Data yang telah digunakan dalam transaksi tidak dihapus secara sembarangan agar 
 ## 10. Referensi dan Bantuan
 
 Pengembangan aplikasi dibantu menggunakan AI (ChatGPT) untuk:
+
 - Membantu memahami kebutuhan dan aturan bisnis UKK.
 - Membantu merancang struktur database dan relasi antar tabel.
 - Membantu pengembangan controller, model, middleware, dan tampilan Blade.
@@ -236,3 +236,180 @@ Pengembangan aplikasi dibantu menggunakan AI (ChatGPT) untuk:
 - Membantu menyusun dokumentasi aplikasi.
 
 Kode yang dihasilkan atau disarankan ditinjau, disesuaikan, dan diuji selama proses pengembangan. Pengembang mempelajari fungsi kode agar dapat menjelaskan implementasi aplikasi saat wawancara UKK.
+
+## 11. Alur Penggunaan Aplikasi
+
+### A. Manajer
+
+Manajer bertanggung jawab terhadap pengelolaan data operasional kedai.
+
+Alur penggunaan:
+
+1. Login menggunakan akun Manajer.
+2. Mengelola data bahan baku.
+3. Mengelola menu yang tersedia.
+4. Mengelola resep menu dan takaran bahan.
+5. Mencatat stok masuk.
+6. Mengelola data operasional lainnya sesuai hak akses.
+7. Melihat laporan penjualan dan informasi operasional.
+
+### B. Kasir
+
+Kasir bertanggung jawab terhadap pengelolaan pesanan pelanggan.
+
+Alur penggunaan:
+
+1. Login menggunakan akun Kasir.
+2. Melihat menu yang tersedia.
+3. Membuat pesanan pelanggan.
+4. Menambahkan beberapa menu dalam satu pesanan.
+5. Menyimpan transaksi.
+6. Mengelola status pesanan sesuai alur yang tersedia.
+7. Melakukan pembatalan pesanan sesuai aturan aplikasi.
+8. Melihat detail transaksi dan struk.
+
+## 12. Informasi Database
+
+Aplikasi menggunakan MySQL sebagai database untuk menyimpan data operasional.
+
+Database yang digunakan:
+
+```text
+db_kafe_senja
+```
+
+Struktur database dibentuk menggunakan migration Laravel yang tersedia di:
+
+```text
+database/migrations/
+```
+
+Migration digunakan untuk membuat tabel, kolom, relasi, dan aturan penyimpanan data sesuai kebutuhan aplikasi.
+
+Untuk membuat database dan tabel pada perangkat baru, jalankan:
+
+```bash
+php artisan migrate
+```
+
+Untuk mengisi data pengguna demo:
+
+```bash
+php artisan db:seed
+```
+
+## 13. Pengujian Aplikasi
+
+Pengujian dilakukan untuk memastikan fitur aplikasi berjalan sesuai kebutuhan UKK.
+
+Pengujian meliputi:
+
+- Pengelolaan data bahan baku, menu, dan resep.
+- Pengelolaan stok bahan baku.
+- Pembuatan pesanan.
+- Pengurangan stok otomatis berdasarkan resep.
+- Validasi ketersediaan stok.
+- Perubahan status pesanan.
+- Pembatalan pesanan.
+- Perhitungan transaksi.
+- Perhitungan HPP dan margin.
+- Pembatasan hak akses berdasarkan role.
+- Import data CSV.
+- Integrasi Supplier dan penanganan ketika layanan tidak tersedia.
+
+Hasil pengujian dicatat pada Lembar Self-Check untuk mengetahui fitur yang telah berhasil diuji dan fitur yang masih memerlukan perbaikan.
+
+Pengujian dilakukan menggunakan akun Manajer dan Kasir sesuai hak akses masing-masing.
+
+## 14. Menjalankan Aplikasi Secara Lokal
+
+Aplikasi dapat dijalankan pada perangkat lokal selama PHP, Composer, dan MySQL tersedia serta database telah dikonfigurasi.
+
+Untuk menjalankan aplikasi:
+
+```bash
+php artisan serve
+```
+
+Kemudian buka:
+
+```text
+http://127.0.0.1:8000
+```
+
+Fitur operasional yang menggunakan database lokal dapat digunakan tanpa koneksi internet selama server lokal dan database berjalan.
+
+Fitur yang membutuhkan layanan eksternal, seperti integrasi Supplier, tetap bergantung pada ketersediaan layanan tersebut dan koneksi internet.
+
+## 15. Troubleshooting
+
+### A. Database connection error
+
+Pastikan:
+
+- MySQL sedang berjalan.
+- Database `db_kafe_senja` sudah dibuat.
+- Konfigurasi database pada file `.env` sesuai.
+- Username dan password MySQL benar.
+
+Setelah mengubah konfigurasi environment, jalankan:
+
+```bash
+php artisan optimize:clear
+```
+
+### B. Migration error
+
+Periksa konfigurasi database dan pastikan database yang digunakan benar.
+
+Untuk menjalankan migration:
+
+```bash
+php artisan migrate
+```
+
+### C. Login gagal
+
+Pastikan akun pengguna sudah tersedia melalui seeder.
+
+Jalankan:
+
+```bash
+php artisan db:seed
+```
+
+Periksa username dan password akun demo yang digunakan.
+
+### D. Route atau halaman tidak diperbarui
+
+Jalankan:
+
+```bash
+php artisan optimize:clear
+```
+
+Kemudian refresh browser.
+
+### E. Server tidak dapat diakses
+
+Pastikan server Laravel sedang berjalan:
+
+```bash
+php artisan serve
+```
+
+Kemudian buka alamat:
+
+```text
+http://127.0.0.1:8000
+```
+
+## 16. Catatan Pengembangan
+
+Project ini dikembangkan sebagai aplikasi web untuk memenuhi kebutuhan Uji Kompetensi Keahlian Rekayasa Perangkat Lunak.
+
+Pengembangan dilakukan berdasarkan kebutuhan dan ketentuan UKK, dengan fokus pada fungsi aplikasi, pengelolaan data, validasi, perhitungan, dan pembatasan hak akses.
+
+Fitur yang belum dikembangkan atau belum diverifikasi secara menyeluruh dicatat sebagai keterbatasan atau bagian yang masih memerlukan pengujian.
+
+Dokumentasi ini digunakan sebagai panduan instalasi, konfigurasi, penggunaan, dan pengujian aplikasi Kedai Kopi Senja.

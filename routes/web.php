@@ -9,6 +9,7 @@ use App\Http\Controllers\IngredientController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\RecipeController;
 use App\Http\Controllers\StockEntryController;
+use App\Http\Controllers\StockAdjustmentController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ImportController;
 use App\Http\Controllers\SupplierController;
@@ -75,6 +76,10 @@ Route::middleware('auth')->group(function () {
 
         // Pencatatan Stok Masuk
         Route::resource('stock-entries', StockEntryController::class)
+            ->only(['index', 'create', 'store', 'show']);
+
+        // Penyesuaian Stok (Bonus O3)
+        Route::resource('stock-adjustments', StockAdjustmentController::class)
             ->only(['index', 'create', 'store', 'show']);
 
         // Impor Data CSV
